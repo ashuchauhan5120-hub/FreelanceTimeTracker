@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Add New Client</h1>
+        <form>
+            <input type="text" name="name" id="name" placeholder="Enter client name">
+            <input type="email" name="email" id="email" placeholder="Enter client email">
+            <input type="number" name="hourly_rate" id="hourly_rate" placeholder="hourly rate">
+            <button onclick="addClient(event)">add client</button>
+        </form>
+
+        <div>
+            <% if (clients && clients.length >= 1){%>
+                <div>
+                    <% clients.forEach(client => {%>
+                        <div>
+                            <span><strong>name: </strong><%= client.name %></span>
+                            <span><strong>email: </strong><%= client.email %></span>
+                            <span><strong>rate: </strong><%= client.hourly_rate %></span>
+                            <button onclick="updateClient(this)" data-id="<%= client.id %>">Update</button>
+                            <button onclick="removeClient(this)" data-id="<%= client.id %>">Delete</button>
+                        </div>
+                     <% }); %>
+                </div>
+           <%  }  %>
+        </div>
+    </div>
+    <script src="/client.js"></script>
+</body>
+</html>
